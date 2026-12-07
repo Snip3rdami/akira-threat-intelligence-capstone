@@ -52,7 +52,7 @@ That discipline is the actual skill on display here — not the slide count.
 | Path | Contents |
 |---|---|
 | [`Akira_Capstone_Research.md`](Akira_Capstone_Research.md) | The full research package, assembled from the four step outputs. |
-| [`Capstone_Part2_Akira_EHS_SIE_v2.pptx`](Capstone_Part2_Akira_EHS_SIE_v2.pptx) | The executive deck, with speaker notes. **This is the canonical version.** |
+| [`Akira_Ransomware_Threat_Assessment_EHS_SIE.pptx`](Akira_Ransomware_Threat_Assessment_EHS_SIE.pptx) | The executive deck, with speaker notes. **This is the canonical version.** |
 | [`Akira_Capstone_Final_Report.pdf`](Akira_Capstone_Final_Report.pdf) | PDF export for quick viewing without PowerPoint. |
 | [`Threat_Intelligence_Analysis.md`](Threat_Intelligence_Analysis.md) | Step 1–2: adversary profile, verified healthcare cases, 20-source bibliography. |
 | [`Attack_Telemetry_and_Detection.md`](Attack_Telemetry_and_Detection.md) | Step 3: four-technique breakdown mapped to Falcon, NG-SIEM and Splunk ES. |

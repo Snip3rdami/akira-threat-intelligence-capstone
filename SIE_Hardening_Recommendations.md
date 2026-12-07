@@ -4,7 +4,7 @@
 
 **Decision:** Approve phishing-resistant VPN authentication and patch the edge and backup systems first. Give clinicians a direct, role-limited route to their applications; give administrators a separate, monitored route to infrastructure. Fund a recovery copy outside production control and prove that clinicians can use the restored services. IronVale should page EHS around the clock when activity crosses these boundaries.
 
-**Evidence boundary.** The [EHS baseline](00_ORCHESTRATOR_PLAN.md) specifies a Cisco **or** SonicWall-class VPN with legacy MFA gaps, two AD domain controllers, Windows Server 2019/2022, ESXi 7.x/8.x, Windows-based Veeam with accessible SMB/NAS copies lacking immutability or an air gap, and Falcon on Windows. Actual versions, firewall permissions, administrative memberships, Veeam domain membership and endpoint policies require inventory. The [locked threat report](01_OUTPUT_THREAT_INTEL.md) documents Akira’s relevant behaviors [1, 4]; it does not establish a compromise at EHS or a particular entry vector at the five named healthcare organizations. The “after” state and acceptance measures below are proposals.
+**Evidence boundary.** The [EHS baseline](Akira_Capstone_Research.md) specifies a Cisco **or** SonicWall-class VPN with legacy MFA gaps, two AD domain controllers, Windows Server 2019/2022, ESXi 7.x/8.x, Windows-based Veeam with accessible SMB/NAS copies lacking immutability or an air gap, and Falcon on Windows. Actual versions, firewall permissions, administrative memberships, Veeam domain membership and endpoint policies require inventory. The [locked threat report](Threat_Intelligence_Analysis.md) documents Akira’s relevant behaviors [1, 4]; it does not establish a compromise at EHS or a particular entry vector at the five named healthcare organizations. The “after” state and acceptance measures below are proposals.
 
 ## Engineering matrix · four techniques, four acceptance decisions
 
@@ -17,7 +17,7 @@
 
 ## Reference architecture · slide 11
 
-![Before and after: legacy remote access and writable hospital backups; target separates clinical application access, tier-specific administration and an independently protected recovery vault, with monitoring across all three.](04_EHS_BEFORE_AFTER.svg)
+![Before and after: legacy remote access and writable hospital backups; target separates clinical application access, tier-specific administration and an independently protected recovery vault, with monitoring across all three.](EHS_Security_Architecture_Diagram.svg)
 
 **Traffic contract.** Enforce at routed firewalls/security gateways and host firewalls, not by VLAN naming alone. “Approved” means a rule has a source, destination, service, owner and review date. Keep a separate console recovery path for loss of vCenter or production identity; a routed management VLAN alone is not physical out-of-band access.
 
@@ -48,15 +48,10 @@ Synchronize clocks, buffer on collector outage, monitor source freshness, and ke
 | **2 · Days 15–45: immutable recovery + segmentation** | Application owners approve a dependency map and per-service **RTO** (maximum time to restore) and **RPO** (maximum acceptable data loss). Rehearse in an isolated network: recover identity/DNS and required infrastructure, then dependencies in approved order. Nursing opens a synthetic chart; pharmacy verifies a test order; lab reconciles a test result; radiology retrieves a test image. Record elapsed time and newest consistent transaction. Clinical incident command authorizes reconnection only after security clearance, reconciliation of downtime entries and clinical sign-off. Repeat quarterly and after major changes. |
 | **3 · Begin now, sustain 24×7: tamper protection, identity and response** | Endpoint engineering and biomedical/vendor leads pilot policy changes on representative devices, with a staffed rollback window. Revert the last policy/rule for that pilot if login, dispensing, result delivery or imaging fails; use tested downtime procedures until service is validated. Clinical exceptions require an owner, compensating segmentation and expiry. IronVale exercises an after-hours page with **synthetic events**, verifies EHS acknowledgement and records response times. Review sensor/collector coverage, exception age, restore performance and unresolved failures with the CISO monthly. |
 
-## Deck handoff
-
-- **Slide 10:** “Close legacy VPN access. Keep endpoint protection running. Keep privileged credentials off clinical PCs. Protect a restore point production administrators cannot erase.” Use the four matrix technique IDs as row labels; keep the current/rubric mapping together.
-- **Slide 11:** Insert the [16:9 vector diagram](04_EHS_BEFORE_AFTER.svg) full slide. Walk the clinical and admin routes separately; finish with the vault and the restore sign-off. Ask: *If production identity is unavailable tonight, can pharmacy complete a verified restore?*
-- **Appendix B:** Use the matrix acceptance column and traffic contract. Distinguish the **CIS Controls** (program safeguards) from **DISA STIGs** (specific configurations). The cited releases are pinned examples; match product, role and supported build before rollout. Do not apply ESXi 8 IDs to 7.x; confirm support status and plan migration for unsupported builds.
 
 ## Local reference key
 
-`[1]` and `[4]` refer to the joint Akira advisory (updated Nov 13, 2025) and MITRE Akira profiles in the [report 01 bibliography](01_OUTPUT_THREAT_INTEL.md#verified-bibliography-and-source-roles). `SIE-` IDs are local to this section.
+`[1]` and `[4]` refer to the joint Akira advisory (updated Nov 13, 2025) and MITRE Akira profiles in the [report 01 bibliography](Threat_Intelligence_Analysis.md#verified-bibliography-and-source-roles). `SIE-` IDs are local to this section.
 
 | ID | Source / check |
 |---|---|
